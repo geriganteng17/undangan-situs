@@ -1,0 +1,1 @@
+function h(c,n,r,i){const o=[...c.querySelectorAll(".tu-isi > [data-bagian]")],t=o.slice(1).map(()=>null),u=Math.floor(t.length/2);let s=0;const l=[];o.forEach((a,e)=>{if(!a.querySelector(`.${n}`))return;e>0&&s<u&&!t[e-2]?(t[e-1]=i,s+=1):l.push(()=>a.classList.add(r))});for(const a of l)a();return t}export{h as t};
