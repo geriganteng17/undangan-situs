@@ -21,10 +21,17 @@
          file font di repo. Tema tetap wajib menulis tumpukan cadangan di `Tema.font`. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Tes perangkat 11 Des 2026: stylesheet Google Fonts dulu MEMBLOK lukisan pertama. Di HP murah (Slow 4G, RTT 560 md)
+         sambungan + unduh CSS lintas-domain itu menambah ±0,8 dtk sebelum apa pun tampil (FCP 1,5 dtk -> 0,75 dtk tanpanya).
+         Sekarang dimuat tanpa memblok (preload lalu jadi stylesheet saat tiba); huruf memang display=swap, dan rangka tema
+         memaskan ulang teks saat huruf web selesai dimuat (`loadingdone`). -->
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Bebas+Neue&family=Special+Elite&family=Press+Start+2P&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Archivo:wght@400;500;600&family=Marcellus&family=Antonio:wght@300;400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Familjen+Grotesk:wght@400;500;600;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Figtree:wght@400;500;600;700;800&family=Alfa+Slab+One&family=DM+Mono:wght@400;500&display=swap"
     />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Bebas+Neue&family=Special+Elite&family=Press+Start+2P&family=Fredoka:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Archivo:wght@400;500;600&family=Marcellus&family=Antonio:wght@300;400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Familjen+Grotesk:wght@400;500;600;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Figtree:wght@400;500;600;700;800&family=Alfa+Slab+One&family=DM+Mono:wght@400;500&display=swap" /></noscript>
     <style>
       html, body { margin: 0; padding: 0; }
       body { min-height: 100vh; background: #F3EEE6; color: #211F1C; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
@@ -38,7 +45,7 @@
       @keyframes muat-putar { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { .muat i { animation-duration: 3s; } }
     </style>
-    <script type="module" crossorigin src="/assets/index-Cb_M5no4.js"></script>
+    <script type="module" crossorigin src="/assets/index-CBs_ZQOc.js"></script>
   </head>
   <body>
     <!-- MILIK SESI-0. Pintu: src/main.ts membaca query lalu memasang modul yang cocok. -->
