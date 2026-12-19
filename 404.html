@@ -6,7 +6,11 @@
     <meta http-equiv="refresh" content="0; url=/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Undangan Pernikahan</title>
-    <script>location.replace('/' + location.search);</script>
+    <script>
+      // `/rani-dimas` (orang mengetik tanpa tanda tanya) tetap sampai ke undangannya: `/?rani-dimas`
+      var s = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(), q = location.search.slice(1);
+      location.replace('/' + (/^[a-z0-9]+(-[a-z0-9]+)+$/.test(s) ? '?' + s + (q ? '&' + q : '') : location.search));
+    </script>
   </head>
   <body style="margin:0;background:#F3EEE6"></body>
 </html>

@@ -45,14 +45,14 @@
       @keyframes muat-putar { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { .muat i { animation-duration: 3s; } }
     </style>
-    <script type="module" crossorigin src="/assets/index-RsX92AzZ.js"></script>
+    <script type="module" crossorigin src="/assets/index-CJ1xtyYA.js"></script>
   </head>
   <body>
     <!-- MILIK SESI-0. Pintu: src/main.ts membaca query lalu memasang modul yang cocok. -->
     <div id="app" data-uji="app"><div class="muat" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="muat-teks">Memuat…</span></div></div>
     <script>
       // teks statis saja (tanpa data dari alamat): tamu yang membuka link melihat "Membuka undangan…"
-      if (/[?&]u=/.test(location.search)) document.getElementById('muat-teks').textContent = 'Membuka undangan…';
+      if (/[?&]u=|^\?[a-z0-9]+-[a-z0-9-]+(&|$)/.test(location.search)) document.getElementById('muat-teks').textContent = 'Membuka undangan…';
     </script>
   </body>
 </html>
